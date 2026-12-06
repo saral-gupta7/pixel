@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pixel · images, sorted</title>
+  <meta name="description" content="pixel is a calm terminal UI for everyday image jobs: web-ready exports, resizing, compression, crops, stripping location data and favicons, for one image or a whole folder.">
+  <meta name="theme-color" content="#F5F5F2">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://pixel.srlgpta.xyz/">
+  <meta property="og:title" content="pixel · images, sorted">
+  <meta property="og:description" content="A calm terminal UI for everyday image jobs, for one image or a whole folder.">
+  <meta property="og:url" content="https://pixel.srlgpta.xyz/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://pixel.srlgpta.xyz/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="mark" href="/" aria-label="pixel home">
+        <span class="px" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span>pixel
+      </a>
+      <nav>
+        <a href="#sheet">operations</a>
+        <a href="#install">install</a>
+        <a href="https://github.com/saral-gupta7/pixel" target="_blank" rel="noreferrer">source</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker">a terminal ui for images</p>
+        <h1>Images,<br><em>sorted.</em></h1>
+        <p class="lead">Resize, compress, crop, convert and strip location data from one photo or a whole folder, in a calm terminal app. The real <code>magick</code> command is always on screen.</p>
+      </section>
+
+      <figure class="compare" id="compare">
+        <div class="stage" id="stage" role="slider" tabindex="0" aria-label="Compare the original with pixel's web version" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img class="before" src="/before.jpg" alt="A dusk landscape: layered violet mountains under a low sun, the original photo" width="1600" height="1143">
+          <img class="after" src="/after.webp" alt="The same landscape after pixel web: visually identical" width="1600" height="1143">
+          <span class="divider" aria-hidden="true"><span class="knob"><i></i><i></i></span></span>
+          <span class="tag tag-l">original<span class="dim"> · 4032 × 2880 · JPEG</span> · <b>3.3 MB</b></span>
+          <span class="tag tag-r">pixel web<span class="dim"> · 1920 × 1371 · WebP</span> · <b>22.4 KB</b></span>
+        </div>
+        <figcaption>
+          <span>The same picture at about a hundred-and-fiftieth of the size. Drag to compare.</span>
+          <code class="ran"><span class="ps">$</span> pixel web dusk.jpg</code>
+        </figcaption>
+      </figure>
+
+      <section class="install" id="install">
+        <p class="label">install</p>
+        <div class="line">
+          <code id="cmd">curl -fsSL https://pixel.srlgpta.xyz/install.sh | sh</code>
+          <button class="copy" id="copy">copy</button>
+        </div>
+        <p class="aside">or <code>go install github.com/saral-gupta7/pixel/cmd/pixel@latest</code> · needs ImageMagick: <code>brew install imagemagick</code></p>
+      </section>
+
+      <section class="sheet" id="sheet" aria-labelledby="sheet-title">
+        <p class="label" id="sheet-title">contact sheet</p>
+        <ol class="tiles" id="tiles"></ol>
+        <p class="peek"><span class="ps">$</span> <code id="peek">magick photo.jpg -auto-orient -resize '1920x7680&gt;' -strip -quality 80 photo-web.webp</code></p>
+      </section>
+
+      <section class="notes">
+        <div><h3>Whole folders</h3><p>Press <kbd>a</kbd> to mark every image, then watch a real progress bar count them through.</p></div>
+        <div><h3>Location, gone</h3><p><code>strip</code> removes GPS and camera data before you share, losslessly with exiftool.</p></div>
+        <div><h3>Never overwrites</h3><p>Results land beside each original as <code>IMG_2041-web.webp</code>. Originals stay put.</p></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>made by <a href="https://srlgpta.xyz" target="_blank" rel="noreferrer">saral</a> · MIT</span>
+      <span>a small family: <a href="https://cue.srlgpta.xyz">cue</a> for video · <a href="https://ports.srlgpta.xyz">ports</a> for ports</span>
+    </footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
