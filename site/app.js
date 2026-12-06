@@ -39,6 +39,12 @@
 
   // ---- install ------------------------------------------------------------------
   const copy = $("#copy");
+  document.querySelectorAll(".ways button").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".ways button").forEach((x) => x.setAttribute("aria-selected", x === b));
+      $("#cmd").textContent = b.dataset.cmd;
+    });
+  });
   copy.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText($("#cmd").textContent); } catch (_) { /* ignore */ }
     copy.textContent = "copied";

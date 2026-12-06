@@ -91,6 +91,12 @@ h1 em { color: var(--blue); font-weight: 400; }
 /* ---- install ------------------------------------------------------------------ */
 .label { margin: 0 0 16px; font: 12px var(--mono); color: var(--faint); letter-spacing: .14em; text-transform: uppercase; }
 .install { padding-top: 86px; }
+.ways { display: flex; align-items: center; gap: 4px; margin: 0 0 10px; }
+.ways button, .ways a { padding: 4px 10px; border: 1px solid transparent; border-radius: 99px; background: none; color: var(--muted); font: 12.5px var(--mono); text-decoration: none; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+.ways a { margin-left: auto; }
+.ways button:hover, .ways a:hover { color: var(--ink); }
+.ways button[aria-selected="true"] { color: var(--ink); background: var(--paper); border-color: var(--line); }
+.line .ps { flex: none; }
 .line { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
 .line code { flex: 1; min-width: 0; color: var(--ink); font-size: 13px; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
 .line code::-webkit-scrollbar { display: none; }

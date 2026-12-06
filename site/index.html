@@ -55,11 +55,17 @@
 
       <section class="install" id="install">
         <p class="label">install</p>
+        <div class="ways" role="tablist" aria-label="Install method">
+          <button role="tab" aria-selected="true" data-cmd="curl -fsSL https://pixel.srlgpta.xyz/install.sh | sh">script</button>
+          <button role="tab" aria-selected="false" data-cmd="go install github.com/saral-gupta7/pixel/cmd/pixel@latest">go install</button>
+          <a href="https://github.com/saral-gupta7/pixel/releases/latest" target="_blank" rel="noreferrer">binaries ↗</a>
+        </div>
         <div class="line">
+          <span class="ps" aria-hidden="true">$</span>
           <code id="cmd">curl -fsSL https://pixel.srlgpta.xyz/install.sh | sh</code>
           <button class="copy" id="copy">copy</button>
         </div>
-        <p class="aside">or <code>go install github.com/saral-gupta7/pixel/cmd/pixel@latest</code> · needs ImageMagick: <code>brew install imagemagick</code></p>
+        <p class="aside">Needs ImageMagick: <code>brew install imagemagick</code>. Then run <code>pixel</code>.</p>
       </section>
 
       <section class="sheet" id="sheet" aria-labelledby="sheet-title">
