@@ -10,7 +10,6 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
-	"charm.land/lipgloss/v2"
 
 	"github.com/saral-gupta7/pixel/internal/img"
 	"github.com/saral-gupta7/pixel/internal/ops"
@@ -185,29 +184,3 @@ func human(d time.Duration) string {
 	}
 	return d.Round(100 * time.Millisecond).String()
 }
-
-// ---- info -------------------------------------------------------------------------
-
-type infoModel struct {
-	info   *img.Info
-	offset int
-}
-
-func (m *infoModel) key(k string) {
-	switch k {
-	case "up", "k":
-		m.offset = max(0, m.offset-1)
-	case "down", "j":
-		m.offset++
-	}
-}
-
-func (m *infoModel) view(st styles, w, h int) string {
-	lines := strings.Split(renderSections(st, m.info.Describe(), w), "\n")
-	if m.offset > max(0, len(lines)-h) {
-		m.offset = max(0, len(lines)-h)
-	}
-	return strings.Join(lines[m.offset:min(len(lines), m.offset+max(1, h))], "\n")
-}
-
-var _ = lipgloss.Width

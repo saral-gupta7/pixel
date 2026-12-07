@@ -1,6 +1,4 @@
 #!/bin/sh
-# pixel installer: downloads the latest release binary for this machine.
-#   curl -fsSL https://pixel.srlgpta.xyz/install.sh | sh
 # Options (env): PIXEL_VERSION=v0.1.0  PIXEL_INSTALL_DIR=/usr/local/bin
 set -eu
 

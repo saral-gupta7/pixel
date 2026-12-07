@@ -1,4 +1,3 @@
-/* pixel · gallery. A quiet white wall, ink, one periwinkle pixel. */
 :root {
   --wall: #F5F5F2;
   --paper: #FFFFFF;
@@ -23,7 +22,6 @@ kbd { padding: 0 .4em; border: 1px solid var(--line); border-bottom-width: 2px; 
 
 .page { max-width: 640px; margin: 0 auto; padding: 30px 24px 56px; }
 
-/* ---- top ---------------------------------------------------------------------- */
 .top { display: flex; justify-content: space-between; align-items: center; }
 .mark { display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--sans); text-decoration: none; letter-spacing: -.01em; }
 .px { display: grid; grid-template-columns: repeat(3, 4px); gap: 1.5px; }
@@ -34,14 +32,12 @@ kbd { padding: 0 .4em; border: 1px solid var(--line); border-bottom-width: 2px; 
 .top nav a { color: var(--muted); text-decoration: none; transition: color .25s; }
 .top nav a:hover { color: var(--ink); }
 
-/* ---- hero --------------------------------------------------------------------- */
 .hero { padding: 84px 0 44px; }
 .kicker { margin: 0 0 18px; font: 12px var(--mono); color: var(--muted); letter-spacing: .03em; }
 h1 { margin: 0; font: 500 clamp(48px, 10.5vw, 76px)/.95 var(--sans); letter-spacing: -.045em; }
 h1 em { color: var(--blue); font-weight: 400; }
 .lead { max-width: 500px; margin: 26px 0 0; color: var(--ink-2); font-size: 17px; line-height: 1.6; }
 
-/* ---- compare ------------------------------------------------------------------ */
 .compare { margin: 0; }
 .stage {
   --x: 50%;
@@ -88,7 +84,6 @@ h1 em { color: var(--blue); font-weight: 400; }
 .ran { color: var(--ink-2); font-size: 12.5px; }
 .ps { color: var(--blue); font-family: var(--mono); }
 
-/* ---- install ------------------------------------------------------------------ */
 .label { margin: 0 0 16px; font: 12px var(--mono); color: var(--faint); letter-spacing: .14em; text-transform: uppercase; }
 .install { padding-top: 86px; }
 .ways { display: flex; align-items: center; gap: 4px; margin: 0 0 10px; }
@@ -107,7 +102,6 @@ h1 em { color: var(--blue); font-weight: 400; }
 .notes code { white-space: nowrap; }
 @media (min-width: 601px) { .aside code { white-space: nowrap; } }
 
-/* ---- contact sheet ------------------------------------------------------------ */
 .sheet { padding-top: 86px; }
 .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tile {
@@ -129,17 +123,14 @@ h1 em { color: var(--blue); font-weight: 400; }
 .peek { display: flex; gap: 8px; align-items: baseline; margin: 16px 2px 0; min-height: 3em; }
 .peek code { font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere; }
 
-/* ---- notes -------------------------------------------------------------------- */
 .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; padding-top: 86px; }
 .notes h3 { margin: 0 0 6px; font: 500 15px var(--sans); letter-spacing: -.01em; }
 .notes p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 
-/* ---- foot --------------------------------------------------------------------- */
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-top: 96px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; }
 .foot a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); transition: color .25s, border-color .25s; }
 .foot a:hover { color: var(--ink); border-color: var(--blue); }
 
-/* ---- motion ------------------------------------------------------------------- */
 .hero > *, .compare { opacity: 0; animation: up 1s cubic-bezier(.2, .8, .2, 1) forwards; }
 .hero > :nth-child(2) { animation-delay: .08s; } .hero > :nth-child(3) { animation-delay: .16s; }
 .compare { animation-delay: .26s; }

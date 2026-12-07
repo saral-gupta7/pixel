@@ -70,7 +70,6 @@ func (f *formModel) plan() (*ops.Plan, error) {
 	return f.op.Build(f.inputs, f.vals)
 }
 
-// focus focuses the text input under the cursor (if any).
 func (f *formModel) focus() tea.Cmd {
 	rows := f.rows()
 	var cmd tea.Cmd
@@ -104,7 +103,6 @@ func (f *formModel) update(msg tea.Msg) tea.Cmd {
 	return nil
 }
 
-// key handles a key; run is true when the user hits the run button.
 func (f *formModel) key(msg tea.KeyPressMsg) (run bool, cmd tea.Cmd) {
 	rows := f.rows()
 	onRun := f.cursor >= len(rows)
@@ -228,7 +226,6 @@ func (f *formModel) choiceView(st styles, fd ops.Field, sel bool) string {
 	return strings.Join(parts, "  ")
 }
 
-// planView shows the commands for the first image, and how many more follow.
 func planView(st styles, p *ops.Plan, w int) string {
 	var lines []string
 	for _, s := range p.Cmd() {
@@ -250,7 +247,6 @@ func cmdText(p *ops.Plan) string {
 	return strings.Join(lines, "\n")
 }
 
-// commandView highlights a command: program in accent, flags muted, values bright.
 func commandView(st styles, argv []string, w int) string {
 	if len(argv) == 0 {
 		return ""

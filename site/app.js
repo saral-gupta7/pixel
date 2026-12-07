@@ -1,9 +1,7 @@
-// pixel site: the compare slider, the contact sheet, and the install copy button.
 (() => {
   const $ = (s) => document.querySelector(s);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---- compare ------------------------------------------------------------------
   const stage = $("#stage");
   let pos = 50, dragging = false, touched = false;
   const set = (p) => {
@@ -25,7 +23,6 @@
     if (e.key === "ArrowLeft") { touched = true; set(pos - 5); e.preventDefault(); }
     if (e.key === "ArrowRight") { touched = true; set(pos + 5); e.preventDefault(); }
   });
-  // a gentle hint of movement until someone touches it
   if (!reduce) {
     const t0 = performance.now();
     const drift = (t) => {
@@ -37,7 +34,6 @@
   }
   set(50);
 
-  // ---- install ------------------------------------------------------------------
   const copy = $("#copy");
   document.querySelectorAll(".ways button").forEach((b) => {
     b.addEventListener("click", () => {
@@ -46,13 +42,12 @@
     });
   });
   copy.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText($("#cmd").textContent); } catch (_) { /* ignore */ }
+    try { await navigator.clipboard.writeText($("#cmd").textContent); } catch {}
     copy.textContent = "copied";
     copy.classList.add("done");
     setTimeout(() => { copy.textContent = "copy"; copy.classList.remove("done"); }, 1600);
   });
 
-  // ---- contact sheet ------------------------------------------------------------
   const I = {
     web: '<circle cx="13" cy="13" r="9"/><path d="M4 13h18M13 4c3 3 3 15 0 18M13 4c-3 3-3 15 0 18"/>',
     convert: '<path d="M5 9h13l-3-3M21 17H8l3 3"/>',
@@ -93,7 +88,6 @@
     tiles.appendChild(li);
   });
 
-  // ---- reveal -------------------------------------------------------------------
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: 0.12 });
