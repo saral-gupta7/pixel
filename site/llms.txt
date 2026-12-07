@@ -1,0 +1,56 @@
+# pixel
+
+> pixel is an open-source terminal UI for everyday image jobs: web-ready exports, format conversion (webp, avif, jpg, png), resizing, compression, crops, stripping GPS location and metadata, favicons and contact sheets, for one image or a whole folder. Written in Go, built on ImageMagick.
+
+- Website: https://pixel.srlgpta.xyz/
+- Source: https://github.com/saral-gupta7/pixel
+- Releases: https://github.com/saral-gupta7/pixel/releases/latest
+- License: MIT
+- Author: Saral Gupta (https://srlgpta.xyz)
+
+## Install
+
+Requires ImageMagick: brew install imagemagick (optional: libavif for AVIF, exiftool for lossless metadata stripping; HEIC is read via macOS sips).
+
+```sh
+curl -fsSL https://pixel.srlgpta.xyz/install.sh | sh                          # macOS / Linux
+go install github.com/saral-gupta7/pixel/cmd/pixel@latest      # Go 1.26+
+```
+
+Prebuilt binaries for macOS, Linux and Windows (amd64, arm64): https://github.com/saral-gupta7/pixel/releases/latest
+
+## What it does
+
+- web: resize, strip metadata and save as webp/avif/jpg in one step
+- convert between webp, jpg, png, avif and gif; reads iPhone HEIC
+- resize (never upscales), compress (keeps the original if it can't do better)
+- crop to 1:1, 4:5, 16:9, 9:16, 3:2, 4:3
+- strip all metadata or just the GPS location before sharing
+- favicon: one image to favicon.ico, apple-touch-icon, 192/512 icons, manifest and head tags
+- batch whole folders; the real magick command is always shown; never overwrites files
+
+## Usage
+
+```sh
+pixel                     # open the UI in the current folder
+pixel web photos/*.jpg --width 1920 --format avif -o web/
+pixel strip IMG_2041.heic --what "location only"
+pixel crop avatar.png --ratio 1:1
+pixel favicon logo.png
+```
+
+Run `pixel --help` or `pixel <command> --help` for every flag.
+
+## FAQ
+
+### How do I remove GPS location from a photo before sharing?
+Run pixel strip photo.jpg --what "location only" to drop just the location, or pixel strip photo.jpg to remove all metadata.
+
+### How do I make a favicon from a PNG?
+Run pixel favicon logo.png. It writes favicon.ico, an apple-touch-icon, 192 and 512 px icons, a web manifest and the <head> tags to paste.
+
+## Related tools by the same author
+
+- cue: https://cue.srlgpta.xyz/
+- ports: https://ports.srlgpta.xyz/
+- vidlet: https://vidlet.srlgpta.xyz/
